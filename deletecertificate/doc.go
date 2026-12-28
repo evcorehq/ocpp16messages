@@ -1,6 +1,9 @@
 // Package deletecertificate implements the DeleteCertificate messages of the
 // OCPP 1.6 Security Whitepaper, "Improved security for OCPP 1.6-J", Edition 4.
 //
+// The request goes from the Central System to the Charge Point. It deletes a
+// certificate from the Charge Point.
+//
 // # Use case
 //
 // DeleteCertificate.req asks the Charge Point to delete an installed

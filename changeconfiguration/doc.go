@@ -1,6 +1,9 @@
 // Package changeconfiguration implements the Open Charge Point Protocol
 // (OCPP) 1.6 ChangeConfiguration message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It writes one
+// configuration key.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to change configuration

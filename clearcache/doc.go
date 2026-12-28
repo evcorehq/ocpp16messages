@@ -1,6 +1,9 @@
 // Package clearcache implements the Open Charge Point Protocol (OCPP) 1.6
 // ClearCache message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It empties the
+// Authorization Cache.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to clear its Authorization

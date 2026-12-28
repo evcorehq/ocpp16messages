@@ -1,6 +1,9 @@
 // Package statusnotification implements the Open Charge Point Protocol
 // (OCPP) 1.6 StatusNotification message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// status or an error of a connector.
+//
 // # Handling Rules
 //
 // The Charge Point SHALL send StatusNotification.req to the Central System

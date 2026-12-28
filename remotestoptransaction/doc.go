@@ -1,6 +1,9 @@
 // Package remotestoptransaction implements the Open Charge Point Protocol
 // (OCPP) 1.6 RemoteStopTransaction message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to stop a transaction.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to stop an ongoing transaction

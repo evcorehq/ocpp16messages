@@ -1,6 +1,9 @@
 // Package diagnosticsstatusnotification implements the Open Charge Point
 // Protocol (OCPP) 1.6 DiagnosticsStatusNotification message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// progress of a diagnostics upload.
+//
 // # Handling Rules
 //
 // The Central System MAY request diagnostic information from a Charge Point

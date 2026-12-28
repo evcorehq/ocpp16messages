@@ -1,6 +1,9 @@
 // Package getlocallistversion implements the Open Charge Point Protocol
 // (OCPP) 1.6 GetLocalListVersion message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks for
+// the version of the Local Authorization List.
+//
 // # Handling Rules
 //
 // The Central System MAY request the version number of the Charge Point's

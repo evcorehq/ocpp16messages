@@ -1,6 +1,9 @@
 // Package datatransfer implements the Open Charge Point Protocol (OCPP) 1.6
 // DataTransfer message for EV charging.
 //
+// Either side sends the request. It carries data that OCPP does not define,
+// for one vendor.
+//
 // # Handling Rules
 //
 // When a Charge Point needs to exchange information with the Central System

@@ -2,6 +2,9 @@
 // messages of the OCPP 1.6 Security Whitepaper, "Improved security for OCPP
 // 1.6-J", Edition 4.
 //
+// The request goes from the Charge Point to the Central System. It reports a
+// security event.
+//
 // # Use case
 //
 // SecurityEventNotification.req tells the Central System that a security event

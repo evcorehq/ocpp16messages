@@ -1,6 +1,9 @@
 // Package starttransaction implements the Open Charge Point Protocol (OCPP) 1.6
 // StartTransaction message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// start of a transaction, and asks for its transactionId.
+//
 // # Handling Rules
 //
 // The Charge Point SHALL send StartTransaction.req to the Central System to

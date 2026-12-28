@@ -33,32 +33,7 @@
 // constructor without an error. A message without fields, such as
 // Heartbeat.req, has a constructor without arguments.
 //
-// All message packages use this API.
-//
-// Example:
-//
-//	package main
-//
-//	import (
-//		"fmt"
-//
-//		"github.com/evcorehq/ocpp16messages/authorize"
-//		types "github.com/evcorehq/ocpp16types"
-//	)
-//
-//	func main() {
-//		idTag, err := types.NewCiString20Type("RFID-ABC123")
-//		if err != nil {
-//			fmt.Println(err)
-//
-//			return
-//		}
-//
-//		req := authorize.NewReq(authorize.ReqFields{
-//			IdTag: types.NewIdToken(idTag),
-//		})
-//		fmt.Println(req.IdTag())
-//	}
+// All message packages use this API. The example on this page shows it.
 //
 // # Security Whitepaper
 //
@@ -90,4 +65,90 @@
 // whitepaper does not define string, so OCPP 1.6 section 2.2 applies. A
 // field that holds PEM certificates also accepts the line breaks CR and LF
 // (requirement A00.FR.507).
+//
+// # Messages from the Charge Point
+//
+//   - [github.com/evcorehq/ocpp16messages/authorize] asks whether an idTag may
+//     charge.
+//   - [github.com/evcorehq/ocpp16messages/bootnotification] announces the
+//     Charge Point after a start, and asks to be accepted.
+//   - [github.com/evcorehq/ocpp16messages/diagnosticsstatusnotification]
+//     reports the progress of a diagnostics upload.
+//   - [github.com/evcorehq/ocpp16messages/firmwarestatusnotification] reports
+//     the progress of a firmware update.
+//   - [github.com/evcorehq/ocpp16messages/heartbeat] shows that the Charge
+//     Point is alive, and asks for the current time.
+//   - [github.com/evcorehq/ocpp16messages/logstatusnotification] reports the
+//     progress of a log upload.
+//   - [github.com/evcorehq/ocpp16messages/metervalues] sends meter samples.
+//   - [github.com/evcorehq/ocpp16messages/securityeventnotification] reports a
+//     security event.
+//   - [github.com/evcorehq/ocpp16messages/signcertificate] asks for a
+//     signature on a certificate signing request.
+//   - [github.com/evcorehq/ocpp16messages/signedfirmwarestatusnotification]
+//     reports the progress of a signed firmware update.
+//   - [github.com/evcorehq/ocpp16messages/starttransaction] reports the start
+//     of a transaction, and asks for its transactionId.
+//   - [github.com/evcorehq/ocpp16messages/statusnotification] reports the
+//     status or an error of a connector.
+//   - [github.com/evcorehq/ocpp16messages/stoptransaction] reports the end of
+//     a transaction.
+//
+// # Messages from the Central System
+//
+//   - [github.com/evcorehq/ocpp16messages/cancelreservation] cancels a
+//     reservation.
+//   - [github.com/evcorehq/ocpp16messages/certificatesigned] delivers the
+//     certificate that SignCertificate asked for.
+//   - [github.com/evcorehq/ocpp16messages/changeavailability] takes the Charge
+//     Point or a connector in or out of service.
+//   - [github.com/evcorehq/ocpp16messages/changeconfiguration] writes one
+//     configuration key.
+//   - [github.com/evcorehq/ocpp16messages/clearcache] empties the
+//     Authorization Cache.
+//   - [github.com/evcorehq/ocpp16messages/clearchargingprofile] removes
+//     charging profiles.
+//   - [github.com/evcorehq/ocpp16messages/deletecertificate] deletes a
+//     certificate from the Charge Point.
+//   - [github.com/evcorehq/ocpp16messages/extendedtriggermessage] asks the
+//     Charge Point to send a message now, security messages included.
+//   - [github.com/evcorehq/ocpp16messages/getcompositeschedule] asks for the
+//     schedule that results from all charging profiles.
+//   - [github.com/evcorehq/ocpp16messages/getconfiguration] reads
+//     configuration keys.
+//   - [github.com/evcorehq/ocpp16messages/getdiagnostics] asks the Charge
+//     Point to upload its diagnostics.
+//   - [github.com/evcorehq/ocpp16messages/getinstalledcertificateids] lists
+//     the certificates installed in the Charge Point.
+//   - [github.com/evcorehq/ocpp16messages/getlocallistversion] asks for the
+//     version of the Local Authorization List.
+//   - [github.com/evcorehq/ocpp16messages/getlog] asks the Charge Point to
+//     upload a log file.
+//   - [github.com/evcorehq/ocpp16messages/installcertificate] installs a root
+//     certificate.
+//   - [github.com/evcorehq/ocpp16messages/remotestarttransaction] asks the
+//     Charge Point to start a transaction.
+//   - [github.com/evcorehq/ocpp16messages/remotestoptransaction] asks the
+//     Charge Point to stop a transaction.
+//   - [github.com/evcorehq/ocpp16messages/reservenow] reserves a connector for
+//     an idTag.
+//   - [github.com/evcorehq/ocpp16messages/reset] restarts the Charge Point,
+//     soft or hard.
+//   - [github.com/evcorehq/ocpp16messages/sendlocallist] sends the Local
+//     Authorization List, whole or as changes.
+//   - [github.com/evcorehq/ocpp16messages/setchargingprofile] sets a charging
+//     profile on a connector.
+//   - [github.com/evcorehq/ocpp16messages/signedupdatefirmware] asks the
+//     Charge Point to install firmware that has a signature.
+//   - [github.com/evcorehq/ocpp16messages/triggermessage] asks the Charge
+//     Point to send a message now.
+//   - [github.com/evcorehq/ocpp16messages/unlockconnector] unlocks a
+//     connector.
+//   - [github.com/evcorehq/ocpp16messages/updatefirmware] asks the Charge
+//     Point to download and install firmware.
+//
+// # Messages from either side
+//
+//   - [github.com/evcorehq/ocpp16messages/datatransfer] carries data that OCPP
+//     does not define, for one vendor.
 package ocpp16messages

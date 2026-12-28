@@ -1,6 +1,9 @@
 // Package authorize implements the Open Charge Point Protocol (OCPP) 1.6
 // Authorize message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It asks
+// whether an idTag may charge.
+//
 // Authorization is required before a Charge Point may start or stop a charging
 // transaction. Energy shall only be supplied after successful authorization.
 //

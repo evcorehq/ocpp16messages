@@ -1,6 +1,9 @@
 // Package cancelreservation implements the Open Charge Point Protocol
 // (OCPP) 1.6 CancelReservation message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It cancels a
+// reservation.
+//
 // # Handling Rules
 //
 // To cancel a reservation, the Central System SHALL send a

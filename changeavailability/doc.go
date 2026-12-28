@@ -1,6 +1,9 @@
 // Package changeavailability implements the Open Charge Point Protocol
 // (OCPP) 1.6 ChangeAvailability message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It takes the
+// Charge Point or a connector in or out of service.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to change its availability

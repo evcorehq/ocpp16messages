@@ -1,6 +1,9 @@
 // Package certificatesigned implements the CertificateSigned messages of the
 // OCPP 1.6 Security Whitepaper, "Improved security for OCPP 1.6-J", Edition 4.
 //
+// The request goes from the Central System to the Charge Point. It delivers
+// the certificate that SignCertificate asked for.
+//
 // # Use case
 //
 // CertificateSigned.req returns a signed Charge Point certificate to the Charge

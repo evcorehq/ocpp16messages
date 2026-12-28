@@ -1,6 +1,9 @@
 // Package getlog implements the GetLog messages of the OCPP 1.6 Security
 // Whitepaper, "Improved security for OCPP 1.6-J", Edition 4.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to upload a log file.
+//
 // # Use case
 //
 // GetLog.req asks the Charge Point to upload a log file, its security log or
