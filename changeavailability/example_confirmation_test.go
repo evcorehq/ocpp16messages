@@ -31,7 +31,7 @@ func ExampleNewConf() {
 // text into an AvailabilityStatus.
 func ExampleNewConf_invalidStatus() {
 	_, err := changeavailability.NewConf(changeavailability.ConfFields{
-		Status: unknown,
+		Status: "Invalid",
 	})
 
 	for _, validationErr := range types.ValidationErrors(err) {

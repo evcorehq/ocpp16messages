@@ -54,7 +54,7 @@ func ExampleNewReq_errors() {
 
 	_, err = changeavailability.NewReq(changeavailability.ReqFields{
 		ConnectorId: connectorId,
-		Type:        unknown,
+		Type:        "Invalid",
 	})
 
 	for _, validationErr := range types.ValidationErrors(err) {

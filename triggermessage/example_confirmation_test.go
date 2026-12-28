@@ -30,7 +30,7 @@ func ExampleNewConf() {
 // text into a TriggerMessageStatus.
 func ExampleNewConf_invalidStatus() {
 	_, err := triggermessage.NewConf(triggermessage.ConfFields{
-		Status: invalid,
+		Status: "Invalid",
 	})
 
 	for _, validationErr := range types.ValidationErrors(err) {

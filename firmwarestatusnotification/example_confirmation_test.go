@@ -5,13 +5,13 @@ package firmwarestatusnotification_test
 import (
 	"fmt"
 
-	fsn "github.com/evcorehq/ocpp16messages/firmwarestatusnotification"
+	"github.com/evcorehq/ocpp16messages/firmwarestatusnotification"
 )
 
 // ExampleNewConf builds a FirmwareStatusNotification.conf message. It has no
 // fields.
 func ExampleNewConf() {
-	conf := fsn.NewConf()
+	conf := firmwarestatusnotification.NewConf()
 
 	fmt.Printf("%+v\n", conf)
 	// Output:

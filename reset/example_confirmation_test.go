@@ -30,7 +30,7 @@ func ExampleNewConf() {
 // ResetStatus.
 func ExampleNewConf_invalidStatus() {
 	_, err := reset.NewConf(reset.ConfFields{
-		Status: unknown,
+		Status: "Invalid",
 	})
 
 	for _, validationErr := range types.ValidationErrors(err) {
