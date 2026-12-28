@@ -29,7 +29,7 @@ func ExampleNewReq() {
 // ResetType. Use [types.ParseResetType] to turn text into a ResetType.
 func ExampleNewReq_invalidType() {
 	_, err := reset.NewReq(reset.ReqFields{
-		Type: unknown,
+		Type: "Invalid",
 	})
 
 	for _, validationErr := range types.ValidationErrors(err) {

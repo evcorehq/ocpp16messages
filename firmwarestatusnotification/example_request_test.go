@@ -5,16 +5,18 @@ package firmwarestatusnotification_test
 import (
 	"fmt"
 
-	fsn "github.com/evcorehq/ocpp16messages/firmwarestatusnotification"
+	"github.com/evcorehq/ocpp16messages/firmwarestatusnotification"
 	types "github.com/evcorehq/ocpp16types"
 )
 
 // ExampleNewReq builds a FirmwareStatusNotification.req message with status
 // Installed.
 func ExampleNewReq() {
-	req, err := fsn.NewReq(fsn.ReqFields{
-		Status: types.FirmwareStatusInstalled,
-	})
+	req, err := firmwarestatusnotification.NewReq(
+		firmwarestatusnotification.ReqFields{
+			Status: types.FirmwareStatusInstalled,
+		},
+	)
 	if err != nil {
 		fmt.Println(err)
 
@@ -30,9 +32,11 @@ func ExampleNewReq() {
 // of FirmwareStatus. Use [types.ParseFirmwareStatus] to turn text into a
 // FirmwareStatus.
 func ExampleNewReq_invalidStatus() {
-	_, err := fsn.NewReq(fsn.ReqFields{
-		Status: "Invalid",
-	})
+	_, err := firmwarestatusnotification.NewReq(
+		firmwarestatusnotification.ReqFields{
+			Status: "Invalid",
+		},
+	)
 
 	for _, validationErr := range types.ValidationErrors(err) {
 		fmt.Println(validationErr.Field, validationErr.Section)

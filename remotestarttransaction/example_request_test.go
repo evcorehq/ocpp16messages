@@ -5,7 +5,7 @@ package remotestarttransaction_test
 import (
 	"fmt"
 
-	rst "github.com/evcorehq/ocpp16messages/remotestarttransaction"
+	"github.com/evcorehq/ocpp16messages/remotestarttransaction"
 	types "github.com/evcorehq/ocpp16types"
 )
 
@@ -32,11 +32,13 @@ func ExampleNewReq() {
 		return
 	}
 
-	req, err := rst.NewReq(rst.ReqFields{
-		ConnectorId:     &connectorId,
-		IdTag:           types.NewIdToken(idTag),
-		ChargingProfile: nil,
-	})
+	req, err := remotestarttransaction.NewReq(
+		remotestarttransaction.ReqFields{
+			ConnectorId:     &connectorId,
+			IdTag:           types.NewIdToken(idTag),
+			ChargingProfile: nil,
+		},
+	)
 	if err != nil {
 		fmt.Println(err)
 
@@ -69,11 +71,13 @@ func ExampleNewReq_connectorIdZero() {
 		return
 	}
 
-	_, err = rst.NewReq(rst.ReqFields{
-		ConnectorId:     &connectorId,
-		IdTag:           types.NewIdToken(idTag),
-		ChargingProfile: nil,
-	})
+	_, err = remotestarttransaction.NewReq(
+		remotestarttransaction.ReqFields{
+			ConnectorId:     &connectorId,
+			IdTag:           types.NewIdToken(idTag),
+			ChargingProfile: nil,
+		},
+	)
 
 	for _, validationErr := range types.ValidationErrors(err) {
 		fmt.Println(validationErr.Field, validationErr.Rule)

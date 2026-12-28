@@ -5,16 +5,18 @@ package remotestarttransaction_test
 import (
 	"fmt"
 
-	rst "github.com/evcorehq/ocpp16messages/remotestarttransaction"
+	"github.com/evcorehq/ocpp16messages/remotestarttransaction"
 	types "github.com/evcorehq/ocpp16types"
 )
 
 // ExampleNewConf builds a RemoteStartTransaction.conf message with status
 // Accepted.
 func ExampleNewConf() {
-	conf, err := rst.NewConf(rst.ConfFields{
-		Status: types.RemoteStartStopStatusAccepted,
-	})
+	conf, err := remotestarttransaction.NewConf(
+		remotestarttransaction.ConfFields{
+			Status: types.RemoteStartStopStatusAccepted,
+		},
+	)
 	if err != nil {
 		fmt.Println(err)
 
@@ -30,9 +32,11 @@ func ExampleNewConf() {
 // value of RemoteStartStopStatus. Use [types.ParseRemoteStartStopStatus] to
 // turn text into a RemoteStartStopStatus.
 func ExampleNewConf_invalidStatus() {
-	_, err := rst.NewConf(rst.ConfFields{
-		Status: "Unknown",
-	})
+	_, err := remotestarttransaction.NewConf(
+		remotestarttransaction.ConfFields{
+			Status: "Unknown",
+		},
+	)
 
 	for _, validationErr := range types.ValidationErrors(err) {
 		fmt.Println(validationErr.Field, validationErr.Section)

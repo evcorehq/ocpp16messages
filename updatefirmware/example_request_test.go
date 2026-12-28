@@ -21,7 +21,7 @@ func ExampleNewReq() {
 	}
 
 	req := updatefirmware.NewReq(updatefirmware.ReqFields{
-		Location:      testLocation,
+		Location:      "https://example.com/firmware.bin",
 		Retries:       nil,
 		RetrieveDate:  retrieveDate,
 		RetryInterval: nil,

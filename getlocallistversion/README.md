@@ -21,7 +21,7 @@ ExampleNewConf builds a GetLocalListVersion.conf message with the version of the
 local authorization list.
 
 ```go
-package getlocallistversion_test
+package main
 
 import (
     "fmt"
@@ -34,7 +34,7 @@ const exampleListVersion = 5
 
 // ExampleNewConf builds a GetLocalListVersion.conf message with the version
 // of the local authorization list.
-func ExampleNewConf() {
+func main() {
     listVersion, err := types.NewInteger(exampleListVersion)
     if err != nil {
         fmt.Println(err)
@@ -47,7 +47,6 @@ func ExampleNewConf() {
     })
 
     fmt.Println("listVersion:", conf.ListVersion())
-
 }
 ```
 
@@ -77,4 +76,4 @@ The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocp
 This package is part of [`ocpp16messages`](../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
