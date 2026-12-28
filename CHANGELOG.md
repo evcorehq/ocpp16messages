@@ -27,6 +27,8 @@ with the section names of Conventional Changelog. The project follows
   check test` replaces it. No API change. ([#76])
 - `scripts/annotate-go-diagnostics.sh` also works with bash 3.2, the version of
   macOS. Its tests failed there, so `scripts/release.sh` stopped before the tag.
+- Dependabot looks for new versions on the first day of every other month, at
+  00:00 UTC, and no longer every Monday.
 
 ## [1.3.0] - 2026-12-20
 
