@@ -1,6 +1,9 @@
 // Package reset implements the Open Charge Point Protocol (OCPP) 1.6
 // Reset message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It restarts
+// the Charge Point, soft or hard.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to reset by sending Reset.req.

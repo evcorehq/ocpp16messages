@@ -1,6 +1,9 @@
 // Package clearchargingprofile implements the Open Charge Point Protocol
 // (OCPP) 1.6 ClearChargingProfile message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It removes
+// charging profiles.
+//
 // # Handling Rules
 //
 // To clear one or more previously configured charging profiles, the

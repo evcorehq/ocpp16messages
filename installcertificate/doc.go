@@ -1,6 +1,9 @@
 // Package installcertificate implements the InstallCertificate messages of the
 // OCPP 1.6 Security Whitepaper, "Improved security for OCPP 1.6-J", Edition 4.
 //
+// The request goes from the Central System to the Charge Point. It installs a
+// root certificate.
+//
 // # Use case
 //
 // InstallCertificate.req asks the Charge Point to install a new root

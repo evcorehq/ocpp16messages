@@ -2,6 +2,9 @@
 // SignedFirmwareStatusNotification messages of the OCPP 1.6 Security
 // Whitepaper, "Improved security for OCPP 1.6-J", Edition 4.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// progress of a signed firmware update.
+//
 // # Use case
 //
 // SignedFirmwareStatusNotification.req tells the Central System the progress of

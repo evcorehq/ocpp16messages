@@ -1,6 +1,9 @@
 // Package updatefirmware implements the Open Charge Point Protocol (OCPP) 1.6
 // UpdateFirmware message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to download and install firmware.
+//
 // # Handling Rules
 //
 // The Central System MAY instruct a Charge Point to update its firmware using

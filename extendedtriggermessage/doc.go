@@ -2,6 +2,9 @@
 // of the OCPP 1.6 Security Whitepaper, "Improved security for OCPP 1.6-J",
 // Edition 4.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to send a message now, security messages included.
+//
 // # Use case
 //
 // ExtendedTriggerMessage.req asks the Charge Point to send a message now, for

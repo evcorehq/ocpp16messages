@@ -1,6 +1,9 @@
 // Package reservenow implements the Open Charge Point Protocol (OCPP) 1.6
 // ReserveNow message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It reserves a
+// connector for an idTag.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to reserve a connector for a

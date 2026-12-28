@@ -1,6 +1,9 @@
 // Package firmwarestatusnotification implements the Open Charge Point Protocol
 // (OCPP) 1.6 FirmwareStatusNotification message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// progress of a firmware update.
+//
 // # Handling Rules
 //
 // A Charge Point SHALL inform the Central System about the progress of a

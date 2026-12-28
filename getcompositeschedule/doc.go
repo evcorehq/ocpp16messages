@@ -1,6 +1,9 @@
 // Package getcompositeschedule implements the Open Charge Point Protocol
 // (OCPP) 1.6 GetCompositeSchedule message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks for
+// the schedule that results from all charging profiles.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Composite Charging Schedule by sending

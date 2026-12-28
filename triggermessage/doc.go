@@ -1,6 +1,9 @@
 // Package triggermessage implements the Open Charge Point Protocol (OCPP) 1.6
 // TriggerMessage message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to send a message now.
+//
 // # Handling Rules
 //
 // The Central System MAY request a Charge Point to send a Charge

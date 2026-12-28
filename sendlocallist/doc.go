@@ -1,6 +1,9 @@
 // Package sendlocallist implements the Open Charge Point Protocol (OCPP) 1.6
 // SendLocalList message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It sends the
+// Local Authorization List, whole or as changes.
+//
 // # Handling Rules
 //
 // The Central System MAY send a Local Authorization List to a Charge Point

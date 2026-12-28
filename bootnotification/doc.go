@@ -1,6 +1,9 @@
 // Package bootnotification implements the Open Charge Point Protocol (OCPP) 1.6
 // BootNotification message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It announces
+// the Charge Point after a start, and asks to be accepted.
+//
 // # Handling Rules
 //
 // After sending a BootNotification.req, a Charge Point MUST NOT send any

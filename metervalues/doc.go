@@ -1,6 +1,9 @@
 // Package metervalues implements the Open Charge Point Protocol (OCPP) 1.6
 // MeterValues message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It sends meter
+// samples.
+//
 // # Handling Rules
 //
 // A Charge Point MAY sample its electrical meter or other sensor/transducer

@@ -1,6 +1,9 @@
 // Package getdiagnostics implements the Open Charge Point Protocol (OCPP) 1.6
 // GetDiagnostics message for EV charging.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to upload its diagnostics.
+//
 // # Handling Rules
 //
 // The Central System MAY request diagnostic information from a Charge Point

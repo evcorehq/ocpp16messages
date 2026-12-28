@@ -1,6 +1,9 @@
 // Package stoptransaction implements the Open Charge Point Protocol (OCPP) 1.6
 // StopTransaction message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It reports the
+// end of a transaction.
+//
 // # Handling Rules
 //
 // The Charge Point SHALL send StopTransaction.req to the Central System when

@@ -1,6 +1,9 @@
 // Package heartbeat implements the Open Charge Point Protocol (OCPP) 1.6
 // Heartbeat message for EV charging.
 //
+// The request goes from the Charge Point to the Central System. It shows that
+// the Charge Point is alive, and asks for the current time.
+//
 // # Handling Rules
 //
 // A Charge Point SHALL send Heartbeat.req messages at a configurable interval

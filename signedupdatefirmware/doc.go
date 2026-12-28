@@ -2,6 +2,9 @@
 // the OCPP 1.6 Security Whitepaper, "Improved security for OCPP 1.6-J", Edition
 // 4.
 //
+// The request goes from the Central System to the Charge Point. It asks the
+// Charge Point to install firmware that has a signature.
+//
 // # Use case
 //
 // SignedUpdateFirmware.req asks the Charge Point to download and install signed
