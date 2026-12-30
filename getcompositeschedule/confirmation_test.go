@@ -121,3 +121,34 @@ func TestNewConf_InvalidStatus(t *testing.T) {
 
 	testutil.AssertFields(t, err, types.ErrInvalidValue, "status")
 }
+
+// Errata v4.0, item 3.57: "When ChargingSchedule is used as part of a
+// GetCompositeSchedule.conf message, then this field must be omitted."
+func TestNewConf_StartSchedule(t *testing.T) {
+	t.Parallel()
+
+	start := testutil.DateTime(testScheduleStart)
+	relative := schedule()
+
+	absolute, err := types.NewChargingSchedule(types.ChargingScheduleFields{
+		Duration:               nil,
+		StartSchedule:          &start,
+		ChargingRateUnit:       relative.ChargingRateUnit(),
+		ChargingSchedulePeriod: relative.ChargingSchedulePeriod(),
+		MinChargingRate:        nil,
+	})
+	if err != nil {
+		t.Fatalf(testutil.ErrorUnexpectedError, err)
+	}
+
+	_, err = getcompositeschedule.NewConf(getcompositeschedule.ConfFields{
+		Status:           types.GetCompositeScheduleStatusAccepted,
+		ConnectorId:      nil,
+		ScheduleStart:    &start,
+		ChargingSchedule: &absolute,
+	})
+
+	testutil.AssertFields(
+		t, err, types.ErrInvalidValue, "chargingSchedule.startSchedule",
+	)
+}

@@ -15,6 +15,10 @@ with the section names of Conventional Changelog. The project follows
   of the Charge Point" (section 5.17). Other messages still need connectorId > 0
   (section 6.51).
   ([#92](https://github.com/evcorehq/ocpp16messages/pull/92))
+- `getcompositeschedule.NewConf` refuses a chargingSchedule with a
+  startSchedule: "When ChargingSchedule is used as part of a
+  GetCompositeSchedule.conf message, then this field must be omitted" (section
+  7.13, errata v4.0, item 3.57).
 
 ### Tests
 
