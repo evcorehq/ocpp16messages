@@ -251,7 +251,7 @@ a field of the message, so this package checks it:
 | SendLocalList.req          | idTagInfo              | Required when UpdateType is Full                | 7.1              |
 | StartTransaction.req       | connectorId            | integer connectorId > 0                         | 6.45             |
 | StatusNotification.req     | connectorId            | integer connectorId >= 0                        | 6.47             |
-| TriggerMessage.req         | connectorId            | integer connectorId > 0                         | 6.51             |
+| TriggerMessage.req         | connectorId            | integer connectorId > 0 (0: StatusNotification) | 6.51, 5.17       |
 | UnlockConnector.req        | connectorId            | integer connectorId > 0                         | 6.53             |
 
 Other integer fields accept any signed 32-bit value, as the spec gives them

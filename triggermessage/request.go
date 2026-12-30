@@ -13,6 +13,9 @@ const (
 	sectionReq = "6.51"
 	// ruleConnectorId is the spec rule of connectorId (section 6.51).
 	ruleConnectorId = "integer connectorId > 0"
+	// ruleChargePoint is the text of section 5.17 on connectorId 0.
+	ruleChargePoint = "a request for a statusNotification for connectorId 0 " +
+		"is a request for the status of the Charge Point"
 )
 
 // ReqFields holds the fields of a TriggerMessage.req message (section 6.51).
@@ -23,6 +26,9 @@ type ReqFields struct {
 	RequestedMessage types.MessageTrigger
 	// ConnectorId is connectorId, integer connectorId > 0, 0..1. Spec:
 	// "Optional. Only filled in when request applies to a specific connector."
+	// It can also be 0 for a StatusNotification: "a request for a
+	// statusNotification for connectorId 0 is a request for the status of the
+	// Charge Point" (section 5.17).
 	ConnectorId *types.Integer
 }
 
@@ -44,14 +50,15 @@ type Req struct {
 //     not a value of MessageTrigger (the error wraps
 //     [types.ErrInvalidValue]).
 //   - connectorId is present and 0 or less (rule "integer connectorId >
-//     0"). The error wraps [types.ErrInvalidValue].
+//     0"). A StatusNotification can have connectorId 0, the Charge Point
+//     (section 5.17). The error wraps [types.ErrInvalidValue].
 func NewReq(fields ReqFields) (Req, error) {
 	err := errors.Join(
 		check.RequiredEnum(
 			"requestedMessage", "MessageTrigger", fields.RequestedMessage,
 			sectionReq, "7.32",
 		),
-		checkConnectorId(fields.ConnectorId),
+		checkConnectorId(fields),
 	)
 	if err != nil {
 		return Req{}, err
@@ -64,15 +71,21 @@ func NewReq(fields ReqFields) (Req, error) {
 }
 
 // checkConnectorId checks the rule "integer connectorId > 0" when the message
-// has a connectorId.
-func checkConnectorId(connectorId *types.Integer) error {
-	if connectorId == nil {
+// has a connectorId. A StatusNotification can also have connectorId 0 (section
+// 5.17).
+func checkConnectorId(fields ReqFields) error {
+	switch {
+	case fields.ConnectorId == nil:
 		return nil
+	case fields.RequestedMessage == types.MessageTriggerStatusNotification:
+		return check.AtLeastZero(
+			"connectorId", *fields.ConnectorId, ruleChargePoint, "5.17",
+		)
+	default:
+		return check.AboveZero(
+			"connectorId", *fields.ConnectorId, ruleConnectorId, sectionReq,
+		)
 	}
-
-	return check.AboveZero(
-		"connectorId", *connectorId, ruleConnectorId, sectionReq,
-	)
 }
 
 // RequestedMessage returns requestedMessage (section 6.51), the message that
