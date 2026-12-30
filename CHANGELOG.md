@@ -8,6 +8,16 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- CI keeps the Go modules and the compiled code between runs, and skips its jobs
+  on `main` when a pull request passed with the same files.
+- `govulncheck` runs in the Test job of a pull request. The Security workflow
+  runs every Sunday only.
+- `make test-fuzz` runs part `FUZZ_SHARD` of `FUZZ_SHARDS` of the fuzz targets.
+  The Full tests workflow shares them between three runners.
+- `scripts/release.sh` does not fuzz again: Full tests did it for the same files.
+
 ## [1.3.2] - 2026-12-30
 
 ### Documentation
