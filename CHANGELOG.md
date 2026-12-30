@@ -27,7 +27,7 @@ with the section names of Conventional Changelog. The project follows
   account. The organization has no key, so the check failed for every tag.
 - The benchmarks in `analysis_benchmark`, their report and
   `scripts/benchreport.go` are removed. They compared the types with a second
-  validator. No job ran the report.
+  validator. The Full tests workflow only checked that they run.
 
 ## [1.3.1] - 2026-12-28
 
