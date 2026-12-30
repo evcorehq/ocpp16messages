@@ -391,6 +391,8 @@ Tuning knobs:
 
 - `FUZZ_TIME` (default `5s`): time budget of each target.
 - `FUZZPROCS` (default `4`): caps fuzz worker parallelism via `GOMAXPROCS`.
+- `FUZZ_SHARD` and `FUZZ_SHARDS` (default `1`): fuzz one part of the targets,
+  such as part 2 of 3.
 
 To run a single fuzzer directly:
 
@@ -489,10 +491,14 @@ GitHub Actions runs these workflows. They are the same in `ocpp16types` and
 | Workflow | When it runs |
 |---|---|
 | CI | Every pull request to `main` and every push to `main` |
-| Security (`govulncheck`, `go mod verify`) | Every pull request, every push to `main`, Sundays 06:00 UTC |
+| Security (`govulncheck`, `go mod verify`) | Sundays 06:00 UTC, on demand |
 | Full tests (tests on Linux, macOS and Windows; fuzz and benchmarks) | Every push to a `release/` branch, Sundays 06:00 UTC, on demand |
 | Go Report Card | Every tag |
 | Release | Every pushed `v*` tag |
+
+On `main`, the jobs of CI skip their work when a pull request passed with the
+same files. They run when no pull request did, or when `main` has no Go cache
+for the week or the dependencies. Pull requests read that cache.
 
 The CI workflow has these jobs:
 
@@ -506,9 +512,9 @@ The CI workflow has these jobs:
      breaking (`type!:` or a `BREAKING CHANGE:` footer).
 2. Test, on the latest stable Go. Every test level once under the race
    detector, each package held to its coverage floor (`make test-coverage`),
-   then the Codecov upload. The other jobs compile the module with the
-   `go.mod` minimum. Codecov requires 100% coverage of the project and of each
-   patch.
+   then `govulncheck` and the Codecov upload. The other jobs compile the
+   module with the `go.mod` minimum. Codecov requires 100% coverage of the
+   project and of each patch.
 3. `golangci-lint` v2.15.0. It runs staticcheck.
 
 A new push to a pull request cancels the runs that are still in progress for
