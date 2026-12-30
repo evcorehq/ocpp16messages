@@ -43,7 +43,8 @@ func ExampleNewReq() {
 
 // ExampleNewReq_connectorIdZero shows that NewReq rejects connectorId 0:
 // section 6.51 requires connectorId > 0. Leave connectorId nil when the
-// request does not apply to a specific connector.
+// request does not apply to a specific connector. Only a StatusNotification
+// can have connectorId 0, the Charge Point (section 5.17).
 func ExampleNewReq_connectorIdZero() {
 	connectorId, err := types.NewInteger(exampleInvalidConnectorId)
 	if err != nil {
@@ -53,7 +54,7 @@ func ExampleNewReq_connectorIdZero() {
 	}
 
 	_, err = triggermessage.NewReq(triggermessage.ReqFields{
-		RequestedMessage: types.MessageTriggerStatusNotification,
+		RequestedMessage: types.MessageTriggerMeterValues,
 		ConnectorId:      &connectorId,
 	})
 

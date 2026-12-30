@@ -13,7 +13,8 @@ import (
 const (
 	testConnectorId  = 1
 	testChanged      = 2
-	invalidConnector = 0
+	chargePoint      = 0
+	invalidConnector = -1
 	invalid          = "Invalid"
 )
 
@@ -60,6 +61,38 @@ func TestNewReq_WithoutConnectorId(t *testing.T) {
 	if req.ConnectorId() != nil {
 		t.Errorf("ConnectorId() = %v, want nil", req.ConnectorId())
 	}
+}
+
+// connectorId 0 is the Charge Point itself. Section 5.17 allows it for a
+// StatusNotification only; section 6.51 requires connectorId > 0.
+func TestNewReq_ConnectorId(t *testing.T) {
+	t.Parallel()
+
+	status := types.MessageTriggerStatusNotification
+
+	err := newReqError(status, chargePoint)
+	if err != nil {
+		t.Errorf(testutil.ErrorUnexpectedError, err)
+	}
+
+	for _, err = range []error{
+		newReqError(status, invalidConnector),
+		newReqError(types.MessageTriggerMeterValues, chargePoint),
+	} {
+		testutil.AssertFields(t, err, types.ErrInvalidValue, "connectorId")
+	}
+}
+
+// newReqError returns the error of NewReq for the fields.
+func newReqError(trigger types.MessageTrigger, connectorId int) error {
+	id := testutil.Integer(connectorId)
+
+	_, err := triggermessage.NewReq(triggermessage.ReqFields{
+		RequestedMessage: trigger,
+		ConnectorId:      &id,
+	})
+
+	return err //nolint:wrapcheck // The test looks at this error.
 }
 
 // NewReq reports every rule that the fields break: section 6.51 requires

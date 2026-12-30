@@ -53,7 +53,7 @@ status: Accepted
 | Field | Type | What it holds |
 | --- | --- | --- |
 | `RequestedMessage` | `types.MessageTrigger` | RequestedMessage is requestedMessage, MessageTrigger, 1..1. Spec: "Required." |
-| `ConnectorId` | `*types.Integer` | ConnectorId is connectorId, integer connectorId > 0, 0..1. Spec: "Optional. Only filled in when request applies to a specific connector." |
+| `ConnectorId` | `*types.Integer` | ConnectorId is connectorId, integer connectorId > 0, 0..1. Spec: "Optional. Only filled in when request applies to a specific connector." It can also be 0 for a StatusNotification: "a request for a statusNotification for connectorId 0 is a request for the status of the Charge Point" (section 5.17). |
 
 ## Reference
 

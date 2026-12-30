@@ -58,7 +58,8 @@
 //
 // Build TriggerMessage.req with [NewReq] and [ReqFields]. NewReq returns an
 // error if requestedMessage is not a value of MessageTrigger (section 7.32), or
-// if connectorId is present and not more than 0 (section 6.51). Build
-// TriggerMessage.conf with [NewConf] and [ConfFields]. NewConf returns an error
-// if status is not a value of TriggerMessageStatus (section 7.44).
+// if connectorId is present and not more than 0 (section 6.51). connectorId 0
+// is correct for a StatusNotification (section 5.17). Build TriggerMessage.conf
+// with [NewConf] and [ConfFields]. NewConf returns an error if status is not a
+// value of TriggerMessageStatus (section 7.44).
 package triggermessage

@@ -15,8 +15,8 @@ const (
 	seedNegative = -1
 	seedZero     = 0
 	seedOne      = 1
-	// minConnectorId is connectorId 0: the whole Charge Point (section 6).
-	minConnectorId = 0
+	// chargePointId is connectorId 0: the whole Charge Point (section 6).
+	chargePointId = 0
 )
 
 // integerOrSkip returns the Integer for value, or skips the input when
@@ -36,6 +36,7 @@ func FuzzTriggerMessageReq(f *testing.F) {
 	f.Add("Heartbeat", seedOne)
 	f.Add("", seedZero)
 	f.Add("heartbeat", seedNegative)
+	f.Add("StatusNotification", seedZero)
 
 	f.Fuzz(func(t *testing.T, requestedMessage string, connectorId int) {
 		integer := integerOrSkip(t, connectorId)
@@ -45,8 +46,12 @@ func FuzzTriggerMessageReq(f *testing.F) {
 			ConnectorId:      &integer,
 		})
 
-		valid := connectorId > minConnectorId &&
-			types.MessageTrigger(requestedMessage).IsValid()
+		trigger := types.MessageTrigger(requestedMessage)
+		isChargePoint := connectorId == chargePointId &&
+			trigger == types.MessageTriggerStatusNotification
+		valid := trigger.IsValid() &&
+			(connectorId > chargePointId || isChargePoint)
+
 		if (err == nil) != valid {
 			t.Fatalf(
 				"requestedMessage %q, connectorId %d: error = %v",
