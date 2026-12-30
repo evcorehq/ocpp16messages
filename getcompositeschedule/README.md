@@ -51,7 +51,7 @@ chargingSchedule: <nil>
 | `Status` | `types.GetCompositeScheduleStatus` | Status is status, GetCompositeScheduleStatus, 1..1. Spec: "Required. Status of the request. The Charge Point will indicate if it was able to process the request" |
 | `ConnectorId` | `*types.Integer` | ConnectorId is connectorId, integer, 0..1. Spec: "Optional. The charging schedule contained in this notification applies to a Connector." |
 | `ScheduleStart` | `*types.DateTime` | ScheduleStart is scheduleStart, dateTime, 0..1. Spec: "Optional. Time. Periods contained in the charging profile are relative to this point in time. If status is "Rejected", this field may be absent." |
-| `ChargingSchedule` | `*types.ChargingSchedule` | ChargingSchedule is chargingSchedule, ChargingSchedule, 0..1. Spec: "Optional. Planned Composite Charging Schedule, the energy consumption over time. Always relative to ScheduleStart. If status is "Rejected", this field may be absent." |
+| `ChargingSchedule` | `*types.ChargingSchedule` | ChargingSchedule is chargingSchedule, ChargingSchedule, 0..1. Spec: "Optional. Planned Composite Charging Schedule, the energy consumption over time. Always relative to ScheduleStart. If status is "Rejected", this field may be absent." Its startSchedule must be nil (errata v4.0, item 3.57). |
 
 ## ReqFields
 
