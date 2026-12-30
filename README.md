@@ -389,7 +389,8 @@ make test-fuzz
 
 Tuning knobs:
 
-- `FUZZ_TIME` (default `100000x`): number of inputs for each target.
+- `FUZZ_TIME` (default `100000x`): number of inputs for each target, or a time
+  such as `10s`.
 - `FUZZPROCS` (default `4`): caps fuzz worker parallelism via `GOMAXPROCS`.
 - `FUZZ_SHARD` and `FUZZ_SHARDS` (default `1`): fuzz one part of the targets,
   such as part 2 of 3.
