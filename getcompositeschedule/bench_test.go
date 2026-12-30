@@ -32,7 +32,6 @@ const (
 func scheduleInput() testutil.ChargingScheduleInput {
 	duration := sampleDuration
 	minChargingRate := sampleMinChargingRate
-	startSchedule := sampleTimestamp
 
 	return testutil.ChargingScheduleInput{
 		Duration:         &duration,
@@ -50,7 +49,7 @@ func scheduleInput() testutil.ChargingScheduleInput {
 			},
 		},
 		MinChargingRate: &minChargingRate,
-		StartSchedule:   &startSchedule,
+		StartSchedule:   nil,
 	}
 }
 
