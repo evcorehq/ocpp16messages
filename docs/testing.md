@@ -232,7 +232,7 @@ CI runs the same commands. Run `make check` before pushing.
 - Benchmarks (`<pkg>/bench_test.go`): the constructors of the hot paths in
   section 7.3 (MeterValues, StatusNotification) and the worst-case
   payloads.
-- Exception: `analysis_benchmark/` keeps the scaling benchmarks that build
-  messages of several packages (GetConfiguration and SendLocalList list
-  sizes, a full charging session). They are unit tests with no build tag.
+- Functional: `field_names_functional_test.go`, in the module root. It checks
+  that each constructor and each accessor uses the field of its name: two
+  exchanged fields of one type compile.
 - `internal/testutil` (test helpers) and `scripts/` are held to no floor.
