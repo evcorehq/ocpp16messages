@@ -19,6 +19,7 @@ with the section names of Conventional Changelog. The project follows
   startSchedule: "When ChargingSchedule is used as part of a
   GetCompositeSchedule.conf message, then this field must be omitted" (section
   7.13, errata v4.0, item 3.57).
+  ([#93](https://github.com/evcorehq/ocpp16messages/pull/93))
 
 ### Tests
 
