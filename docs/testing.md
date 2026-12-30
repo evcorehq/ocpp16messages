@@ -217,12 +217,12 @@ CI runs the same commands. Run `make check` before pushing.
 
 - Category: primitive library. Coverage floor: 90% per package (Codecov
   also asks for 100% of the project and of each patch).
-- Levels: unit only. No functional, integration or end-to-end tests: the
-  messages have no I/O.
+- Levels: unit, and one functional test that reads the source files. No
+  integration or end-to-end tests: the messages have no I/O.
 - Each message package holds its own tests beside the code: unit tests,
   runnable examples, and, where they apply, `fuzz_test.go`,
-  `bench_test.go` and `race_test.go`. No target spans packages, so the
-  module root has no test file.
+  `bench_test.go` and `race_test.go`. The module root holds only the
+  functional test, which covers every package.
 - Fuzz targets (`<pkg>/fuzz_test.go`): every constructor that checks a
   chapter 6 rule or a Security Whitepaper rule, one target per message
   (`Fuzz<Message>Req`, `Fuzz<Message>Conf`).
