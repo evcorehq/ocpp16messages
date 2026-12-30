@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-30
+
 ### Documentation
 
 - `CONTRIBUTING.md` says when the module path needs the major version, such as
@@ -418,7 +420,8 @@ version is a v1 minor release.
 [1.1.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.0.3...v1.1.0
 [1.2.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.1.0...v1.2.0
 [1.3.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.2.0...v1.3.0
-[Unreleased]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.0...v1.3.1
 [#67]: https://github.com/evcorehq/ocpp16messages/pull/67
 [#68]: https://github.com/evcorehq/ocpp16messages/pull/68
