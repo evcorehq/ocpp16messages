@@ -342,7 +342,7 @@ make test-race          # Every level with the race detector
 make test-coverage      # Every level under -race, each package held to its floor
 make test-coverage-html # HTML coverage report, in reports/coverage.html
 make test-example       # Example tests (the godoc examples)
-make test-fuzz          # Each fuzz target for FUZZ_TIME (default 5s)
+make test-fuzz          # Each fuzz target for FUZZ_TIME (default 100000x, inputs)
 make test-bench         # Benchmarks, in reports/bench.txt
 make lint               # golangci-lint, go vet (also GOARCH=386), test levels
 make lint-md            # markdownlint on every Markdown file
@@ -389,7 +389,7 @@ make test-fuzz
 
 Tuning knobs:
 
-- `FUZZ_TIME` (default `5s`): time budget of each target.
+- `FUZZ_TIME` (default `100000x`): number of inputs for each target.
 - `FUZZPROCS` (default `4`): caps fuzz worker parallelism via `GOMAXPROCS`.
 - `FUZZ_SHARD` and `FUZZ_SHARDS` (default `1`): fuzz one part of the targets,
   such as part 2 of 3.

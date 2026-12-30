@@ -31,6 +31,8 @@ with the section names of Conventional Changelog. The project follows
 - `make test-fuzz` runs part `FUZZ_SHARD` of `FUZZ_SHARDS` of the fuzz targets.
   The Full tests workflow shares them between three runners.
 - `scripts/release.sh` does not fuzz again: Full tests did it for the same files.
+- `make test-fuzz` runs each target for a number of inputs, not for a time. With
+  a time, Go can fail when no input failed.
 
 ## [1.3.2] - 2026-12-30
 
