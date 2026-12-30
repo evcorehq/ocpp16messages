@@ -526,47 +526,12 @@ to a commit SHA, and golangci-lint and apidiff are pinned to fixed versions.
 ├── internal/check/                # Error helpers for chapter 6 rules
 ├── internal/clone/                # Copies of pointers and slices
 ├── internal/testutil/             # Test fixtures and helpers (not part of the API)
-├── analysis_benchmark/            # Scaling benchmarks across packages
 └── docs/testing.md                # Testing policy
 ```
 
 The OCPP 1.6 types, such as `CiString20Type`, `DateTime`, `Integer`,
 `IdTagInfo`, `MeterValue`, `ChargingProfile` and every enumeration, live in
 [`ocpp16types`](https://pkg.go.dev/github.com/evcorehq/ocpp16types).
-
-### Performance: custom types and primitives
-
-Condensed result:
-
-- `PrimitiveDirect` is fastest, but it skips safety checks.
-- `Custom` is slower in microbenchmarks, and the overhead is bounded and
-  predictable versus `PrimitiveValidated`.
-- For OCPP workloads, correctness and developer ergonomics generally justify
-  the cost of first-class datatypes.
-
-Benchmark suite structure:
-
-- `analysis_benchmark/bench_macro_messages_test.go`: end-to-end message
-  constructor path (`StartTransactionReq`).
-- `analysis_benchmark/bench_scaling_sendlocallist_test.go`: slice-heavy scaling
-  (`SendLocalListReq`) at `1, 25, 100, 250, 500, 1000`.
-- `analysis_benchmark/bench_getconfiguration_scaling_test.go`: key-list scaling
-  (`GetConfigurationReq`) at `1, 25, 100, 250, 500, 1000`.
-- `analysis_benchmark/bench_common_test.go`: shared primitive baselines and
-  validation helpers to keep comparisons consistent.
-
-Single summary chart (`Custom / PrimitiveValidated`, lower is better):
-
-![Custom vs PrimitiveValidated ratio](docs/img/custom_vs_validated_ratio.svg)
-
-Full benchmark report with 6 charts and detailed analysis:
-[docs/benchmark.md](docs/benchmark.md)
-
-Reproduce:
-
-```sh
-go run ./scripts/benchreport.go
-```
 
 ### Private modules
 

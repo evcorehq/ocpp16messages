@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Tests
+
+- A test checks that each constructor and each accessor uses the field of its
+  name. Two exchanged fields of one type passed the tests of 13 of 36 messages.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -18,6 +23,11 @@ with the section names of Conventional Changelog. The project follows
 - CI also shows the compile errors of `go vet` at their line in the pull request.
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
+- The Release workflow checks a tag with the GPG keys of the maintainer's
+  account. The organization has no key, so the check failed for every tag.
+- The benchmarks in `analysis_benchmark`, their report and
+  `scripts/benchreport.go` are removed. They compared the types with a second
+  validator, and no job ran them.
 
 ## [1.3.1] - 2026-12-28
 
