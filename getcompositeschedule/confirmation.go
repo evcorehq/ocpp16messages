@@ -11,6 +11,11 @@ import (
 // sectionConf is the section of GetCompositeSchedule.conf in OCPP 1.6.
 const sectionConf = "6.22"
 
+// startScheduleRule is errata v4.0, item 3.57.
+const startScheduleRule = "When ChargingSchedule is used as part of a " +
+	"GetCompositeSchedule.conf message, then this field must be omitted " +
+	"(errata v4.0, item 3.57)"
+
 // ConfFields holds the fields of a GetCompositeSchedule.conf message (section
 // 6.22). Build each field with its constructor in ocpp16types.
 type ConfFields struct {
@@ -28,7 +33,8 @@ type ConfFields struct {
 	// ChargingSchedule is chargingSchedule, ChargingSchedule, 0..1. Spec:
 	// "Optional. Planned Composite Charging Schedule, the energy consumption
 	// over time. Always relative to ScheduleStart. If status is "Rejected",
-	// this field may be absent."
+	// this field may be absent." Its startSchedule must be nil (errata v4.0,
+	// item 3.57).
 	ChargingSchedule *types.ChargingSchedule
 }
 
@@ -56,6 +62,10 @@ type Conf struct {
 //     [types.NewChargingSchedule], such as the zero value
 //     types.ChargingSchedule{}. The Field of the error starts with
 //     "chargingSchedule", such as "chargingSchedule.chargingRateUnit".
+//   - chargingSchedule has a startSchedule (the error wraps
+//     [types.ErrInvalidValue]). Errata v4.0, item 3.57: "When ChargingSchedule
+//     is used as part of a GetCompositeSchedule.conf message, then this field
+//     must be omitted."
 func NewConf(fields ConfFields) (Conf, error) {
 	err := errors.Join(
 		check.RequiredEnum(
@@ -77,13 +87,23 @@ func NewConf(fields ConfFields) (Conf, error) {
 }
 
 // checkChargingSchedule checks a chargingSchedule that the message has with
-// the rules of ChargingSchedule (section 7.13).
+// the rules of ChargingSchedule (section 7.13), and that it has no
+// startSchedule (errata v4.0, item 3.57).
 func checkChargingSchedule(schedule *types.ChargingSchedule) error {
 	if schedule == nil {
 		return nil
 	}
 
-	return check.InField("chargingSchedule", check.ChargingSchedule(*schedule))
+	err := check.ChargingSchedule(*schedule)
+
+	if start := schedule.StartSchedule(); start != nil {
+		err = errors.Join(err, check.Invalid(
+			"startSchedule", "dateTime", start.String(), startScheduleRule,
+			"7.13",
+		))
+	}
+
+	return check.InField("chargingSchedule", err)
 }
 
 // Status returns status (section 6.22): "Status of the request. The Charge
