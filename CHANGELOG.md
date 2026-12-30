@@ -14,11 +14,13 @@ with the section names of Conventional Changelog. The project follows
   request for a statusNotification for connectorId 0 is a request for the status
   of the Charge Point" (section 5.17). Other messages still need connectorId > 0
   (section 6.51).
+  ([#92](https://github.com/evcorehq/ocpp16messages/pull/92))
 
 ### Tests
 
 - A test checks that each message copies its pointers and lists, in the
   constructor and in the accessors.
+  ([#92](https://github.com/evcorehq/ocpp16messages/pull/92))
 
 ### Build System
 

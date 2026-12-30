@@ -16,7 +16,7 @@ var (
 	sharedField = regexp.MustCompile(`(?m)^\t([A-Z]\w*)\s+(?:\*|\[\])`)
 	// storedField finds a field that a constructor stores as it is, such as
 	// "connectorId: fields.ConnectorId,".
-	storedField = regexp.MustCompile(`(?m)^\t+\w+:\s+fields\.(\w+),$`)
+	storedField = regexp.MustCompile(`\w+:\s+fields\.(\w+)[,}]`)
 	// returnedField finds an accessor that returns a pointer or a list of the
 	// message itself.
 	returnedField = regexp.MustCompile(
