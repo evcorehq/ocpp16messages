@@ -32,6 +32,7 @@ with the section names of Conventional Changelog. The project follows
 - Package `signedfirmwarestatusnotification` says why a missing requestId is
   accepted with every status: L01.FR.21 and the table of the message contradict
   each other.
+  ([#96](https://github.com/evcorehq/ocpp16messages/pull/96))
 
 ### Build System
 
