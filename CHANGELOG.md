@@ -27,6 +27,12 @@ with the section names of Conventional Changelog. The project follows
   constructor and in the accessors.
   ([#92](https://github.com/evcorehq/ocpp16messages/pull/92))
 
+### Documentation
+
+- Package `signedfirmwarestatusnotification` says why a missing requestId is
+  accepted with every status: L01.FR.21 and the table of the message contradict
+  each other.
+
 ### Build System
 
 - Each pull request runs the strictness suite of `ocpp-conformance`: rules of the

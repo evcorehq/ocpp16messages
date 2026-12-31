@@ -26,10 +26,13 @@
 //   - L01.FR.21: The field requestId in SignedFirmwareStatusNotification.req is
 //     mandatory, unless status = Idle.
 //
-// Section 5.19 gives requestId the cardinality 0..1 and says when it is
-// mandatory: unless a trigger message caused the notification and no firmware
-// update is ongoing. That depends on why the Charge Point sent the message,
-// which a message value does not hold, so this package does not check it.
+// The whitepaper says two different things about requestId. L01.FR.21 makes it
+// mandatory for every status except Idle. Section 5.19 also lets it out when
+// "the message was triggered by a TriggerMessage.req or the
+// ExtendedTriggerMessage.req AND there is no firmware update ongoing", and
+// such a message can have another status, the last one that was sent
+// (L01.FR.29). A message value does not hold why the Charge Point sent it, so
+// this package accepts a missing requestId with every status.
 //
 // # Messages
 //
