@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-31
+
 ### Bug Fixes
 
 - `triggermessage.NewReq` accepts connectorId 0 for a StatusNotification: "a
@@ -461,7 +463,8 @@ version is a v1 minor release.
 [1.1.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.0.3...v1.1.0
 [1.2.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.1.0...v1.2.0
 [1.3.0]: https://github.com/evcorehq/ocpp16messages/compare/v1.2.0...v1.3.0
-[Unreleased]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/evcorehq/ocpp16messages/compare/v1.3.0...v1.3.1
 [#67]: https://github.com/evcorehq/ocpp16messages/pull/67
